@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afiliados MegaGameLive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#050810;
+    --navy:#0a1230;
+    --blue-deep:#0e2fae;
+    --blue:#1f56e8;
+    --blue-bright:#5b8dff;
+    --white:#f6f8ff;
+    --grey:#9fb0d9;
+    --red:#e63946;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--ink);
+    color:var(--white);
+    overflow-x:hidden;
+  }
+  .streaks{
+    position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  }
+  .streaks span{
+    position:absolute;
+    height:2px;
+    width:60%;
+    background:linear-gradient(90deg, transparent, var(--blue-bright), transparent);
+    opacity:.25;
+    transform:rotate(-14deg);
+  }
+  .streaks span:nth-child(1){top:12%; left:-10%;}
+  .streaks span:nth-child(2){top:38%; left:-20%; opacity:.15;}
+  .streaks span:nth-child(3){top:64%; left:-5%;}
+  .streaks span:nth-child(4){top:85%; left:-25%; opacity:.12;}
+
+  header{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:36px 20px 60px;
+    position:relative;
+    z-index:2;
+    background:
+      radial-gradient(ellipse 110% 60% at 50% -5%, rgba(31,86,232,0.35), transparent 60%),
+      radial-gradient(ellipse 90% 50% at 50% 105%, rgba(14,47,174,0.4), transparent 60%),
+      linear-gradient(180deg, var(--ink), var(--navy) 55%, var(--ink));
+    border-bottom:1px solid rgba(91,141,255,0.25);
+  }
+  .logo{
+    z-index:2;
+    max-width:220px;
+    width:60%;
+    margin-bottom:30px;
+    filter:drop-shadow(0 0 24px rgba(31,86,232,.5));
+  }
+  .eyebrow{
+    z-index:2;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    font-size:.7rem;
+    font-weight:800;
+    color:var(--blue-bright);
+    margin-bottom:16px;
+  }
+  h1{
+    z-index:2;
+    font-family:'Barlow Condensed',sans-serif;
+    font-style:italic;
+    font-weight:800;
+    text-transform:uppercase;
+    font-size:clamp(2.6rem, 9vw, 5.4rem);
+    line-height:.96;
+    letter-spacing:.01em;
+    color:var(--white);
+    max-width:15ch;
+  }
+  h1 span{
+    display:block;
+    background:linear-gradient(100deg, var(--blue-bright), var(--blue) 60%, var(--blue-deep));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 0 50px rgba(31,86,232,.4);
+  }
+  .sub{
+    z-index:2;
+    max-width:520px;
+    margin:22px 0 34px;
+    font-size:1.05rem;
+    color:var(--grey);
+    line-height:1.55;
+  }
+  .percent-badge{
+    z-index:2;
+    display:inline-flex;
+    align-items:baseline;
+    gap:8px;
+    margin-bottom:28px;
+    padding:10px 22px;
+    border-radius:999px;
+    background:rgba(31,86,232,.12);
+    border:1px solid rgba(91,141,255,.4);
+    font-size:.95rem;
+    color:var(--grey);
+  }
+  .percent-badge span{
+    font-family:'Barlow Condensed',sans-serif;
+    font-style:italic;
+    font-weight:800;
+    font-size:1.4rem;
+    background:linear-gradient(100deg, var(--blue-bright), var(--blue));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .cta-group{
+    z-index:2;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    justify-content:center;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-weight:800;
+    font-size:1rem;
+    padding:17px 34px;
+    border-radius:999px;
+    text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .cta.primary{
+    background:linear-gradient(135deg, var(--blue-bright), var(--blue-deep));
+    color:var(--white);
+    box-shadow:0 10px 30px rgba(31,86,232,.4), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .cta.secondary{
+    background:var(--white);
+    color:var(--blue-deep);
+    box-shadow:0 10px 30px rgba(255,255,255,.12);
+  }
+  .cta.whatsapp{
+    background:#1fae5b;
+    color:var(--white);
+    box-shadow:0 10px 30px rgba(31,174,91,.35);
+  }
+  .cta:hover{transform:translateY(-2px) scale(1.02);}
+  .cta:active{transform:translateY(0) scale(.98);}
+  .free-badge{
+    z-index:2;
+    margin-top:26px;
+    font-size:.78rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink);
+    background:var(--white);
+    padding:8px 16px;
+    border-radius:999px;
+    font-weight:800;
+  }
+
+  section.benefits{
+    padding:80px 20px;
+    max-width:760px;
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+  }
+  .benefits h2{
+    font-family:'Barlow Condensed',sans-serif;
+    font-style:italic;
+    font-weight:800;
+    text-transform:uppercase;
+    font-size:clamp(1.8rem,6vw,2.6rem);
+    text-align:center;
+    margin-bottom:44px;
+    color:var(--blue-bright);
+  }
+  .stack{display:flex;flex-direction:column;gap:16px;}
+  .card{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    background:linear-gradient(135deg, rgba(31,86,232,.08), rgba(31,86,232,.02));
+    border:1px solid rgba(91,141,255,.25);
+    border-left:4px solid var(--blue-bright);
+    border-radius:14px;
+    padding:22px 24px;
+  }
+  .card .mark{
+    flex-shrink:0;
+    width:44px;height:44px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--blue-bright), var(--blue-deep));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Barlow Condensed',sans-serif;
+    font-style:italic;
+    font-weight:800;
+    color:var(--white);
+    font-size:1.1rem;
+  }
+  .card p{font-size:1rem;color:var(--white);line-height:1.5;}
+  .card strong{color:var(--blue-bright);}
+
+  section.manager{
+    max-width:640px;
+    margin:0 auto;
+    padding:0 20px 80px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+  }
+  .manager-box{
+    background:linear-gradient(135deg, rgba(31,86,232,.12), rgba(10,18,48,.4));
+    border:1px solid rgba(91,141,255,.25);
+    border-radius:20px;
+    padding:40px 28px;
+  }
+  .manager-box h3{
+    font-family:'Barlow Condensed',sans-serif;
+    font-style:italic;
+    font-weight:800;
+    text-transform:uppercase;
+    font-size:1.6rem;
+    margin-bottom:12px;
+    color:var(--white);
+  }
+  .manager-box p{color:var(--grey);margin-bottom:24px;line-height:1.5;}
+
+  footer{
+    text-align:center;
+    padding:60px 20px 70px;
+    background:linear-gradient(0deg, var(--navy), transparent);
+    position:relative;z-index:2;
+  }
+  footer .cta{margin-bottom:18px;}
+  footer .tag{
+    color:var(--grey);
+    font-size:.85rem;
+    max-width:400px;
+    margin:0 auto;
+    line-height:1.5;
+  }
+  footer .brand{
+    margin-top:40px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    font-size:.68rem;
+    color:var(--grey);
+    opacity:.6;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cta{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="streaks"><span></span><span></span><span></span><span></span></div>
+
+<header>
+  <img class="logo" src="data:image/jpeg;base64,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" alt="MegaGame Live">
+  <div class="eyebrow">Afiliados MegaGameLive</div>
+  <h1>Venha fazer parte<span>da família</span></h1>
+  <p class="sub">Ganhe renda extra trazendo novos jogadores e registos. Você ganha comissão por cada novo cliente que convida, todos os dias.</p>
+  <div class="percent-badge"><span>Até 40%</span> de comissão</div>
+  <div class="cta-group">
+    <a href="https://affiliates.megagamelive.com/registration?ref=sgCEZP" class="cta primary" target="_blank" rel="noopener">Fazer o meu registo →</a>
+    <a href="https://chat.whatsapp.com/DHjVodVHMHI59KfshGiFwc?s=cl&p=a&ilr=0" class="cta secondary" target="_blank" rel="noopener">Entrar no grupo</a>
+  </div>
+  <div class="free-badge">Não se paga nada</div>
+</header>
+
+<section class="benefits">
+  <h2>Como funciona</h2>
+  <div class="stack">
+    <div class="card">
+      <div class="mark">1</div>
+      <p><strong>Convide jogadores.</strong> Partilhe o seu link com amigos, seguidores e conhecidos.</p>
+    </div>
+    <div class="card">
+      <div class="mark">2</div>
+      <p><strong>Eles registam-se.</strong> Cada novo registo através do seu link conta para si.</p>
+    </div>
+    <div class="card">
+      <div class="mark">3</div>
+      <p><strong>Você recebe comissão de até 40%.</strong> Ganhos todos os dias, sem custos e sem complicações.</p>
+    </div>
+  </div>
+</section>
+
+<section class="manager">
+  <div class="manager-box">
+    <h3>Precisa de ajuda?</h3>
+    <p>Fale diretamente com o gestor de afiliados pelo WhatsApp e tire as suas dúvidas.</p>
+    <a class="cta whatsapp" target="_blank" rel="noopener"
+       href="https://wa.me/258846392467?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20de%20afiliados%20da%20MegaGameLive%20e%20quero%20saber%20mais%20sobre%20como%20me%20tornar%20afiliado.">
+       Falar com o gestor
+    </a>
+  </div>
+</section>
+
+<footer>
+  <a href="https://affiliates.megagamelive.com/registration?ref=sgCEZP" class="cta primary" target="_blank" rel="noopener">Clica aqui e junta-te já</a>
+  <p class="tag">Faz o teu registo gratuito e começa a ganhar hoje mesmo com a MegaGameLive.</p>
+  <div class="brand">#Affiliados · #Jogadores · #Registos · #Comissão</div>
+</footer>
+
+</body>
+</html>
